@@ -66,15 +66,11 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
-.env
-.env.*
 !.env.example
 !.env.production.example
 !.env.secrets.template
 
 # Security - NEVER commit these
-.env.production
-.env.local
 .env.secrets
 secrets/
 *.pem
@@ -152,6 +148,9 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
+# Backfill checkpoints — produced by `npm run backfill` (see docs/BACKFILL.md)
+.backfill/
+
 # Generated OpenAPI artifacts — produced by `npm run openapi:export`.
 # `docs/openapi.json` is intentionally NOT ignored: it is the committed contract
 # baseline that `scripts/check-openapi-drift.ts` diffs the live controller
@@ -169,3 +168,4 @@ openapitools.json
 branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
+config.bat
